@@ -1,0 +1,12 @@
+name: pyton-fastapi-simple-mockup
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: ./.devcontainer/app.dockerfile
+    container_name: python-fastapi-simple-mockup-container
+    volumes:
+      - ..:/workspace
+    ports:
+      - "8000:8000"
+    command: ["sleep", "infinity"]
