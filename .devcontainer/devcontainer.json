@@ -9,7 +9,7 @@
 	"service": "app",
 	"shutdownAction": "none",
 	"workspaceFolder": "/workspace",
-	"postCreateCommand": "./post-create.sh"
+	"postCreateCommand": "bash ./.devcontainer/post-create.sh"
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
