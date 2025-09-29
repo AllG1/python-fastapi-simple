@@ -1,6 +1,23 @@
+import logging.config
+
 import uvicorn
 from fastapi import FastAPI
+from config import logging_config
 
+# =========================================================================
+# Init Logger
+# =========================================================================
+
+logging.config.dictConfig(logging_config)
+
+# =========================================================================
+# Set Configuration
+# =========================================================================
+
+
+# =========================================================================
+# Init FastAPI Application
+# =========================================================================
 app = FastAPI(
     title="Simple FastAPI Application",
     description="A simple FastAPI application with basic CRUD operations.",
