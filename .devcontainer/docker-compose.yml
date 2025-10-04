@@ -4,6 +4,9 @@ services:
     build:
       context: ..
       dockerfile: ./.devcontainer/app.dockerfile
+      args:
+       - APP_VERSION=1.0.0
+       - APP_ENV_TYPE=test
     container_name: python-fastapi-simple-mockup-container
     volumes:
       - ..:/workspace
