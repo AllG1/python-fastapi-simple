@@ -9,3 +9,4 @@ ARG POETRY_VERSION="1.8.5"
 RUN su vscode -c "umask 0002 && \
 pipx install poetry==${POETRY_VERSION} && \
 poetry config virtualenvs.in-project true"
+

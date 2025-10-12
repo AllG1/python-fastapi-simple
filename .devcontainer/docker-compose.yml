@@ -13,3 +13,38 @@ services:
     ports:
       - "8000:8000"
     command: ["sleep", "infinity"]
+    networks:
+      - app-network
+  
+  db:
+    build:
+      context: ..
+      dockerfile: ./.devcontainer/db.dockerfile
+      args:
+        - VARIANT=15.3-alpine
+    container_name: python-fastapi-simple-mockup-db-container
+    environment:
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: test_password
+      POSTGRES_DB: test_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test_user -d test_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+    - app-network
+
+networks:
+  app-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/16
+
+volumes:
+  pgdata:
